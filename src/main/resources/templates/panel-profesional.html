@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Panel Profesional - CrudPipe</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+		rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<link rel="stylesheet" th:href="@{/css/panel-profesional.css}">
+</head>
+
+<body>
+	<div class="admin-container">
+		<!-- Sidebar -->
+		<div class="sidebar">
+			<div class="logo">
+				<h1><i class="fas fa-cogs"></i> CrudPipe</h1>
+				<p>Panel Profesional</p>
+			</div>
+
+			<nav class="sidebar-nav">
+				<a th:href="@{/}" class="nav-item">
+					<i class="fas fa-home"></i>
+					<span>Inicio</span>
+				</a>
+				<a th:href="@{/panel-profesional}" class="nav-item active">
+					<i class="fas fa-concierge-bell"></i>
+					<span>Servicios</span>
+				</a>
+				<a href="#" class="nav-item">
+					<i class="fas fa-calendar-alt"></i>
+					<span>Citas</span>
+				</a>
+				<a href="#" class="nav-item">
+					<i class="fas fa-chart-bar"></i>
+					<span>Reportes</span>
+				</a>
+				<a th:href="@{/}" class="nav-item">
+					<i class="fas fa-sign-out-alt"></i>
+					<span>Cerrar Sesión</span>
+				</a>
+			</nav>
+		</div>
+
+		<!-- Main Content -->
+		<div class="main-content">
+			<!-- Header -->
+			<header class="content-header">
+				<div class="header-title">
+					<h2>Gestión de Servicios</h2>
+					<p>Administra los servicios de tu negocio</p>
+				</div>
+				<div class="header-actions">
+					<button class="btn-primary" onclick="openModal()">
+						<i class="fas fa-plus"></i>
+						Agregar Servicio
+					</button>
+				</div>
+			</header>
+
+			<!-- Mensajes -->
+			<div th:if="${success}" class="alert alert-success">
+				<i class="fas fa-check-circle"></i>
+				<span th:text="${success}"></span>
+			</div>
+
+			<div th:if="${error}" class="alert alert-error">
+				<i class="fas fa-exclamation-circle"></i>
+				<span th:text="${error}"></span>
+			</div>
+
+			<!-- Tabla de Servicios -->
+			<div class="content-card">
+				<div class="card-header">
+					<h3><i class="fas fa-list"></i> Servicios Registrados</h3>
+					<div class="card-actions">
+						<span class="badge" th:text="${servicios.size()} + ' servicios'"></span>
+					</div>
+				</div>
+
+				<div class="card-body">
+					<div th:if="${servicios.empty}" class="empty-state">
+						<i class="fas fa-inbox"></i>
+						<h4>No hay servicios registrados</h4>
+						<p>Comienza agregando tu primer servicio</p>
+						<button class="btn-primary" onclick="openModal()">
+							<i class="fas fa-plus"></i>
+							Agregar Primer Servicio
+						</button>
+					</div>
+
+					<div th:unless="${servicios.empty}" class="table-container">
+						<table class="services-table">
+							<thead>
+								<tr>
+									<th>Nombre</th>
+									<th>Descripción</th>
+									<th>Duración</th>
+									<th>Precio</th>
+									<th>Acciones</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr th:each="servicio : ${servicios}">
+									<td>
+										<div class="service-name">
+											<strong th:text="${servicio.nombre}"></strong>
+										</div>
+									</td>
+									<td>
+										<span class="service-desc" th:text="${servicio.descripcion}"></span>
+									</td>
+									<td>
+										<span class="badge duration" th:text="${servicio.duracion}"></span>
+									</td>
+									<td>
+										<span class="price"
+											th:text="'$' + ${#numbers.formatDecimal(servicio.precio, 1, 2)}"></span>
+									</td>
+									<td>
+										<div class="action-buttons">
+											<button class="btn-edit"
+												onclick="editService([[${servicio.id}]], '[[${servicio.nombre}]]', '[[${servicio.descripcion}]]', '[[${servicio.duracion}]]', [[${servicio.precio}]])">
+												<i class="fas fa-edit"></i>
+												Editar
+											</button>
+											<form th:action="@{/servicios/eliminar/{id}(id=${servicio.id})}"
+												method="post" class="delete-form">
+												<button type="submit" class="btn-delete"
+													onclick="return confirm('¿Estás seguro de eliminar este servicio?')">
+													<i class="fas fa-trash"></i>
+													Eliminar
+												</button>
+											</form>
+										</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Modal para Agregar/Editar Servicio -->
+	<div id="serviceModal" class="modal">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h3 id="modalTitle"><i class="fas fa-plus"></i> Agregar Servicio</h3>
+				<button class="close-btn" onclick="closeModal()">&times;</button>
+			</div>
+			<form id="serviceForm" th:action="@{/servicios/agregar}" method="post" th:object="${servicio}">
+				<div class="modal-body">
+					<div class="form-group">
+						<label for="nombre">Nombre del Servicio *</label>
+						<input type="text" id="nombre" th:field="*{nombre}" required class="form-control"
+							placeholder="Ej: Consulta Médica">
+					</div>
+
+					<div class="form-group">
+						<label for="descripcion">Descripción *</label>
+						<textarea id="descripcion" th:field="*{descripcion}" required class="form-control"
+							placeholder="Describe el servicio ofrecido" rows="3"></textarea>
+					</div>
+
+					<div class="form-row">
+						<div class="form-group">
+							<label for="duracion">Duración *</label>
+							<input type="text" id="duracion" th:field="*{duracion}" required class="form-control"
+								placeholder="Ej: 30 minutos">
+						</div>
+
+						<div class="form-group">
+							<label for="precio">Precio ($) *</label>
+							<input type="number" id="precio" th:field="*{precio}" required class="form-control"
+								placeholder="0.00" step="0.01" min="0">
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn-secondary" onclick="closeModal()">Cancelar</button>
+					<button type="submit" class="btn-primary">
+						<i class="fas fa-save"></i>
+						Guardar Servicio
+					</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<script>
+		// Funciones para el modal
+		function openModal() {
+			document.getElementById('serviceModal').style.display = 'flex';
+			document.getElementById('modalTitle').innerHTML = '<i class="fas fa-plus"></i> Agregar Servicio';
+			document.getElementById('serviceForm').action = '/servicios/agregar';
+			resetForm();
+		}
+
+		function closeModal() {
+			document.getElementById('serviceModal').style.display = 'none';
+		}
+
+		function editService(id, nombre, descripcion, duracion, precio) {
+			document.getElementById('serviceModal').style.display = 'flex';
+			document.getElementById('modalTitle').innerHTML = '<i class="fas fa-edit"></i> Editar Servicio';
+
+			// Llenar el formulario con los datos del servicio
+			document.getElementById('nombre').value = nombre;
+			document.getElementById('descripcion').value = descripcion;
+			document.getElementById('duracion').value = duracion;
+			document.getElementById('precio').value = precio;
+
+			// Cambiar la acción del formulario para editar
+			document.getElementById('serviceForm').action = '/servicios/editar/' + id;
+		}
+
+		function resetForm() {
+			document.getElementById('nombre').value = '';
+			document.getElementById('descripcion').value = '';
+			document.getElementById('duracion').value = '';
+			document.getElementById('precio').value = '';
+		}
+
+		// Cerrar modal al hacer clic fuera
+		window.onclick = function (event) {
+			const modal = document.getElementById('serviceModal');
+			if (event.target === modal) {
+				closeModal();
+			}
+		}
+	</script>
+</body>
+
+</html>

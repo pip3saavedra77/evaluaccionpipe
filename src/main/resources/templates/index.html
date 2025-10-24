@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>CrudPipe - Sistema de Gestión</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+		rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+	<link rel="stylesheet" th:href="@{/css/auth.css}">
+	<link rel="stylesheet" th:href="@{/css/crud.css}">
+	
+</head>
+
+<body>
+	<div class="wrapper">
+		<header>
+			<div class="header-content">
+				<h1>CrudPipe</h1>
+				<nav>
+					<ul>
+						<li><a th:href="@{/}" class="nav-link active">Inicio</a></li>
+						<li><a th:href="@{/login}" class="nav-link">Iniciar Sesión</a></li>
+						<li><a th:href="@{/registro}" class="nav-link">Registrarse</a></li>
+						<li><a th:href="@{/}" class="nav-link">Contacto</a></li>
+					</ul>
+				</nav>
+			</div>
+		</header>
+
+		<main>
+			<section class="hero">
+				<div class="bienvenida">
+					<h2>Bienvenido a CrudPipe</h2>
+					<p>Sistema de gestión integral para administrar usuarios, profesionales, servicios y citas.</p>
+					<div class="hero-buttons">
+						<a th:href="@{/login}" class="btn-ingresar">Iniciar Sesión</a>
+						<a th:href="@{/registro}" class="btn-registro">Registrarse</a>
+					</div>
+				</div>
+			</section>
+
+			<!-- Estadísticas -->
+			<section class="stats-section">
+				<div class="container">
+					<h3>Resumen del Sistema</h3>
+					<div class="stats-grid">
+						<div class="stat-card">
+							<div class="stat-icon">
+								<i class="fas fa-users"></i>
+							</div>
+							<div class="stat-info">
+								<h4 th:text="${stats.usuariosCount}">0</h4>
+								<p>Usuarios Registrados</p>
+							</div>
+						</div>
+						<div class="stat-card">
+							<div class="stat-icon">
+								<i class="fas fa-user-md"></i>
+							</div>
+							<div class="stat-info">
+								<h4 th:text="${stats.profesionalesCount}">0</h4>
+								<p>Profesionales</p>
+							</div>
+						</div>
+						<div class="stat-card">
+							<div class="stat-icon">
+								<i class="fas fa-concierge-bell"></i>
+							</div>
+							<div class="stat-info">
+								<h4 th:text="${stats.serviciosCount}">0</h4>
+								<p>Servicios</p>
+							</div>
+						</div>
+						<div class="stat-card">
+							<div class="stat-icon">
+								<i class="fas fa-calendar-check"></i>
+							</div>
+							<div class="stat-info">
+								<h4 th:text="${stats.citasCount}">0</h4>
+								<p>Citas Programadas</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+	</div>
+
+	<footer>
+		<p>&copy; 2025 CrudPipe. Todos los derechos reservados.</p>
+	</footer>
+</body>
+
+</html>

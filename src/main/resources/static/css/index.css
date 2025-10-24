@@ -1,0 +1,190 @@
+/* index.css - Estilos específicos para la página principal */
+
+/* Hero Section */
+.hero {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: white;
+	padding: 100px 0;
+	text-align: center;
+	position: relative;
+	overflow: hidden;
+}
+
+.hero::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(0, 0, 0, 0.3);
+}
+
+.bienvenida {
+	position: relative;
+	z-index: 2;
+	max-width: 800px;
+	margin: 0 auto;
+	padding: 0 20px;
+}
+
+.bienvenida h2 {
+	font-size: 3.5rem;
+	font-weight: 700;
+	margin-bottom: 20px;
+	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.bienvenida p {
+	font-size: 1.3rem;
+	margin-bottom: 40px;
+	line-height: 1.6;
+	opacity: 0.9;
+}
+
+/* Botones Hero */
+.hero-buttons {
+	display: flex;
+	gap: 20px;
+	justify-content: center;
+	flex-wrap: wrap;
+}
+
+.btn-ingresar,
+.btn-registro {
+	padding: 15px 30px;
+	border-radius: 50px;
+	text-decoration: none;
+	font-weight: 600;
+	font-size: 1.1rem;
+	transition: all 0.3s ease;
+	display: inline-block;
+	border: 2px solid transparent;
+}
+
+.btn-ingresar {
+	background: #fff;
+	color: #667eea;
+}
+
+.btn-ingresar:hover {
+	background: transparent;
+	color: white;
+	border-color: white;
+	transform: translateY(-3px);
+	box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-registro {
+	background: transparent;
+	color: white;
+	border: 2px solid white;
+}
+
+.btn-registro:hover {
+	background: white;
+	color: #667eea;
+	transform: translateY(-3px);
+	box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Stats Section */
+.stats-section {
+	padding: 80px 0;
+	background: #f8f9fa;
+}
+
+.stats-section h3 {
+	text-align: center;
+	font-size: 2.5rem;
+	margin-bottom: 50px;
+	color: #333;
+}
+
+.stats-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	gap: 30px;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 20px;
+}
+
+.stat-card {
+	background: white;
+	padding: 40px 30px;
+	border-radius: 15px;
+	text-align: center;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+	border-left: 4px solid #667eea;
+}
+
+.stat-card:hover {
+	transform: translateY(-10px);
+	box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon {
+	font-size: 3rem;
+	color: #667eea;
+	margin-bottom: 20px;
+}
+
+.stat-info h4 {
+	font-size: 2.5rem;
+	font-weight: 700;
+	color: #333;
+	margin-bottom: 10px;
+}
+
+.stat-info p {
+	color: #666;
+	font-size: 1.1rem;
+	font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+	.bienvenida h2 {
+		font-size: 2.5rem;
+	}
+
+	.bienvenida p {
+		font-size: 1.1rem;
+	}
+
+	.hero-buttons {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.btn-ingresar,
+	.btn-registro {
+		width: 200px;
+		text-align: center;
+	}
+
+	.stats-grid {
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		gap: 20px;
+	}
+}
+
+@media (max-width: 480px) {
+	.hero {
+		padding: 60px 0;
+	}
+
+	.bienvenida h2 {
+		font-size: 2rem;
+	}
+
+	.stats-section h3 {
+		font-size: 2rem;
+	}
+
+	.stat-card {
+		padding: 30px 20px;
+	}
+}
